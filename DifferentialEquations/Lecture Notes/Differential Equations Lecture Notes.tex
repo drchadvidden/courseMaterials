@@ -3411,17 +3411,19 @@ and is thought of as a generalization of the derivative of a single variable fun
 \frac{d \vec{y}}{dt} = \begin{bmatrix}
 2 & 0 \\
 3 & 1
-\end{bmatrix}.
+\end{bmatrix} \vec{y}.
 \]
 We can see the eigenstuff wich gives a source (unstable). Alternatively, $tr(A)=3>0$ and $\det(A)=2>0$, so we are unstable. Also $tr(A)^2>4\det(A)$ so this is a 2 SLS source.
 
 \item Repeat for the second equilibrium point. Recall the phase portrait. Note the alignment with the original system.
 \end{enumerate}
 
-\item Example: Competign species model.
+\item Example: Competing species model.
 \[
 \frac{dx}{dt} = 2x(1-x/2)-xy, \quad \frac{dy}{dt}=3y(1-y/3)-2xy
 \]
+
+\item Separatrices are curves that separate the phase plane into different qualitative behaviors. Folling the local eigenvector directions around an equilibrium point traces these.
 \end{enumerate}
 
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
@@ -3627,8 +3629,37 @@ where $\vec{Y} = \langle x-1, y-1 \rangle$.
 
 \end{enumerate}
 
-%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 \subsection{5.2: Qualitative analysis}
+
+\begin{enumerate}
+
+\item Nonlinear system:
+\[
+\frac{dx}{dt} = f(x,y), \quad \frac{dy}{dt}=g(x,y)
+\]
+\begin{enumerate}
+\item Linearization is only accurate near the equilibrium point (both $f=g=0$) for which it is centered. Everything else in the phase portrait is a mystery. Of course numerical methods exist, but it would be nice to have a bit more inuition.
+\item Idea of nullclines: Consider $f=0$ ($x$-nullcline) separate from $g=0$ ($y$-nullcline). This will sharpen our knowledge of solution flow throughout the phase portrait.
+\end{enumerate}
+
+\item Example: Competing species model (in first quadrant only).
+\[
+\frac{dx}{dt}=f(x,y)=2x(1-x/2)-xy, \quad \frac{dy}{dt}=g(x,y)=3y(1-y/3)-2xy
+\]
+\begin{enumerate}
+\item Graph $x$-nullclines: $x=0$ and $y=-x+2$. 
+\item Graph $y$-nullclines: $y=0$ and $y=-2x+3$.
+\item Nullcline intersections gives equilibrium points.
+\item Arrow directions: Pick a sample point in a region of interest keeping in mind where $dx/dt$ and $dy/dt$ can change sign. 
+\end{enumerate}
+
+\end{enumerate}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\subsection{old5.2: Qualitative analysis}
 
 \begin{enumerate}
 
@@ -3735,8 +3766,117 @@ Jeff skip
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 
-%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 \subsection{6.1: Laplace transforms}
+\begin{enumerate}
+\item New tool: Laplace transform
+\begin{enumerate}
+
+\item Idea:
+\begin{itemize}
+\item Tranform a differential equation into an algebraic equation ($y'(t)$ in the time domain $\rightarrow sY(s)$ in the Laplace domain.
+\item Solve the algebraic equation (for $Y(s)$ in the Laplace domain)
+\item Transform back (to $y(t)$ in the time domain). This is sometimes the hard part. 
+\end{itemize}
+
+\item Advantage of the Laplace transform:
+\begin{itemize}
+\item Process to make differential equations easier, though inverting the transformation can be challenging.
+\item Can handle new functions that we cannot deal with til now:  turn on a switch (Heaviside function), impulse function (delta function, sudden impact).
+\end{itemize}
+\end{enumerate}
+
+\item Definition of Laplace transform: The Laplace transform $Y(s)$ of function $y(t)$ is
+\[
+Y(s) = \mathcal{L}[y(t)] = \int_0^{\infty} y(t) e^{-st}~dt
+\]
+with the domain all $s$ for which the improper integral converges. In general, $s$ can be complex via Euler's formula, though we assume no imaginary parts for our purposes. Note a transformation changes the variable space (time $t$ to Laplace space $s$). An operator keeps the same (or similar) space.
+
+\item Laplace transform intution: 2 sources of origin.
+\begin{enumerate}
+
+\item Power series extended to integration:
+\[
+f(x) = \sum_{n=0}^{\infty} a_n x^n
+\]
+looks like
+\[
+f(x) = \int_0^{\infty} a(t) x^t ~dt = \int_0^{\infty} a(t) e^{\ln(x)t} ~dt
+\]
+with substitution
+\[
+F(s) = \int_0^{\infty} a(t) e^{-st} ~dt.
+\]
+
+\item Signal processing and control theory. Fourier transform is a special case of the Laplace transfrom.
+\end{enumerate}
+
+\item Examples: Only need calculus 2 to compute. Don't forget the limit for the improper integral.
+\begin{enumerate}
+\item For $y(t)=1$, $Y(s)=\mathcal{L}[1] = \frac{1}{s}$ if $s>0$.
+\item For $y(t)=e^{at}$, $Y(s)=\mathcal{L}[e^{at}] = \frac{1}{s-a}$ if $s>a$. Note aligns with previous example if $a=0$. Euler's formula here will give transforms of sine and cosine.
+\end{enumerate}
+
+\item Key properties of the Laplace transform: Proofs are fair game for exam questions.
+\begin{enumerate}
+
+\item Theorem: $\mathcal{L}[dy/dt] = s\mathcal{L}[y] - y(0)$. Proof only requires integration by part and the assumption that $y$ has no more than exponential growth.
+
+\item Example: Can iterate this theorem for high order derivatives such as $\mathcal{L}[y'']=s^2\mathcal{L}[y]-sy(0)-y'(0)$.
+
+\item Example: We now get powers of $t$.
+\[
+\mathcal{L}[t]=\frac{1}{s}(\mathcal{L}[1]+y(0)) = \frac{1}{s^2} \\
+\mathcal{L}[t^2]=\frac{1}{s}(\mathcal{L}[2t]+y(0)) = \frac{2}{s^3} \\
+\mathcal{L}[t^n]=\frac{1}{s}(\mathcal{L}[nt^{n-1}]+y(0)) = \frac{n!}{s^{n+1}} \\
+\]
+
+\item Theorem (linearity):
+\[
+\mathcal{L}[f(t)+g(t)] = \mathcal{L}[f(t)]+\mathcal{L}[g(t)] \\
+\mathcal{L}[cf(t)] = c \mathcal{L}[f(t)]
+\]
+Proof is just properties of the definite (improper) integral.
+\end{enumerate}
+
+\item Example: $\frac{dy}{dt} = 5y+e^{-t}, \quad y(0)=2$.
+\begin{enumerate}
+
+\item Previously solved this as a nonhomogeneous equation. Try on own. Note the homogeneous and particular solutions $y=y_h+y_p$.
+
+\item Apply the Laplace transform and denote $\mathcal{L}[y] = Y(s)$. In the end,
+\[
+Y(s) = \frac{2s+3}{(s+5)(s+1)}, \quad s>-1.
+\]
+Note, no integration. Just application of the above theorems. We found $Y(s)$, but we need to invert our transformation to recover $y(t)$. Can see the echo of the solution we know and exponential tranforms.
+\end{enumerate}
+
+\item Inverse Laplace transform:
+\begin{enumerate}
+
+\item You can show (not easily) that the Laplace transform is invertible. That is, for each transform $F(s)$, there is a unique $f(t)$ which it maps back to. The formula is:
+\[
+f(t) = \mathcal{L}^{-1}[F] = \int_0^{\infty} e^{st} F(s)~ds
+\]
+which just reverses the exponential multiplication. Lucky for use we have no need for this formula.
+
+\item Note: Our favorite functions are exponentials, sine, cosine, powers of $t$. Derviatives and integrals of these are more of the same. Knowing the basic Laplace transform formulas allows us to reverse without need of integration (much like antidifferentiation).
+
+\item Theorm: Becuase $\mathcal{L}$ is a linear transformation, $\mathcal{L}^{-1}$ is also. That is
+\[
+\mathcal{L}^{-1}[F(s)+G(s)] = \mathcal{L}^{-1}[F(s)]+\mathcal{L}^{-1}[G(s)], \quad \mathcal{L}^{-1}[cF(s)]=c\mathcal{L}^{-1}[F(s)]
+\]
+
+\item Example: Return to the above. Partial fraction decomposition allows us to use linearity and the exponential Laplace transform formula.
+
+\end{enumerate}
+
+\end{enumerate}
+
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\subsection{old6.1: Laplace transforms}
 
 \begin{enumerate}
 
