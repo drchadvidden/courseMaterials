@@ -4139,6 +4139,85 @@ This finishes the above example, same solution as before.
 
 \begin{enumerate}
 
+\item Advantage of the Laplace transform:
+\begin{enumerate}
+\item Laplace transforms can turn a (linear) DE into an algebra problem, though the algebra of inversion can be messy.
+\item The strongest advantage is LT's ability to handle difficult functions:
+\begin{itemize}
+\item step functions, turn on a switch, something new happens after things already started (this section)
+\item delta functions, impulse, shock, sudden impact (later)
+\end{itemize}
+\end{enumerate}
+
+\item Heaviside function: Creating a switch
+\begin{enumerate}
+\item Basic step function:
+\[
+H(t) = \begin{cases}
+1, & t \geq 0 \\
+0, & t < 0
+\end{cases}
+\]
+
+\item Shifted step function, turn on the switch whenever you want:
+\[
+H_a(t) = H(t-a) = \begin{cases}
+1, & t \geq a \\
+0, & t < a
+\end{cases}
+\]
+
+\item Can switch on and off as a box function:
+\[
+H_{ab}(t) = H_a(t)-H_b(t)
+\]
+
+\item Multiplication allows a switch for a function: For $f(t)=t^2$,
+\[
+y=f(t) \quad \text{vs} \quad y=H_a(t)f(t)  \quad \text{vs} \quad y=H_a(t)f(t-a)
+\]
+
+\item Notation: Text uses $u_a$ (unit step function) in place of $H_a$ (Heaviside function). 
+\end{enumerate}
+
+\item Example: Forcing term applied only after $t=2$.
+\[
+\frac{dy}{dt} = -y + H_2(t) e^{-2(t-2)}
+\]
+Think of this as two differential equations:
+\[
+\frac{dy}{dt} y = \begin{cases}
+0, & t<2 \\
+e^{-2(t-2)}, & t \geq 2
+\end{cases}
+\]
+
+\item LT simplifies the approach, but we need the LT of $H_a(t)$ and $H_a(t)f(t-a)$.
+\begin{enumerate}
+
+\item Note, $H(t)=1$ for $t\geq 0$ and we don't consider $t<0$, so we already have this result from last time.
+\[
+\mathcal{L}[H(t)] = \mathcal{L}[1] = \frac{1}{s}, \quad s >0
+\]
+Use this to compute the shifted heaviside.
+
+\item $\mathcal{L}[H_a(t)] = \frac{e^{-sa}}{s}, s>0$ via a substitution $u=t-a$. This idea generalizes for any $H_a(t)f(t-a)$.
+
+\item Theorem (shift theorem): If $\mathcal{L}[f(t)] = F(s)$, then
+\[
+\mathcal{L}[H_a (t) f(t-a)] = e^{-as} \mathcal{L}[f(t)] = e^{-as} F(s)
+\]
+\end{enumerate}
+
+\item Example: Solve the previous example. Only new part is using the shift theorm. Write the final answer as a piecewise solution.
+
+\end{enumerate}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\subsection{old6.2: Discontinuous functions}
+
+\begin{enumerate}
+
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%5
 \item Advantage of Laplace transform:
 \begin{enumerate}
